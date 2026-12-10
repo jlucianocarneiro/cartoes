@@ -64,9 +64,9 @@ h1{font:700 clamp(30px,8vw,38px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02
 .cq .pl{display:flex;align-items:center;gap:6px;animation:hit var(--T) calc(var(--D) + var(--k)*var(--T)*.88) infinite}
 @keyframes hit{0%{transform:scale(1)}3%{transform:scale(1.18)}8%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.av::before,.shine,.track .run,.track .dot,.cq .pl{animation:none}.track .run{width:100%}.track .dot{left:100%}}
-.cd{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--c2) 22%,var(--card));font-weight:600;font-size:15px}
-.cd strong{font:700 28px/1 Fraunces,Georgia,serif;color:var(--c)}
-.gift{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:18px;background:linear-gradient(135deg,#1f7a4d,#145c39);color:#fff;font:700 17px Manrope,system-ui,sans-serif;cursor:pointer;overflow:hidden}
+.cd{display:block;text-align:center;text-wrap:balance;margin:18px 0 0;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--c2) 22%,var(--card));font-weight:600;font-size:15px}
+.cd strong{font:700 28px/1 Fraunces,Georgia,serif;color:var(--c);vertical-align:-3px;margin:0 4px}
+.gift{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:18px;background:linear-gradient(135deg,#1f7a4d,#145c39);color:#fff;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer;overflow:hidden;padding:8px 16px;text-wrap:balance}
 .gift::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.3) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s 3s ease-in-out infinite}
 .gift svg{width:34px;height:34px;flex:none;animation:wig 2.4s 3s ease-in-out infinite}
 .gift:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
@@ -137,7 +137,7 @@ const ini=P.nome.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").t
 const r=document.documentElement.style;
 r.setProperty("--c",P.cor);if(P.capa){r.setProperty("--capa",`url("${P.capa}")`);r.setProperty("--hh","240px");r.setProperty("--avm","142px");r.setProperty("--cp",P.capaPos||"28%");r.setProperty("--veu","linear-gradient(transparent 55%,rgb(0 0 0/.35))")}r.setProperty("--c2",P.cor2);r.setProperty("--ground",P.fundo);
 const km=c=>parseFloat(String(c.t).replace(",","."))||0;const maxKm=Math.max(1,...(P.conquistas||[]).map(km));
-const cdHTML=()=>{if(!P.contagem)return"";const t=new Date();t.setHours(0,0,0,0);const [y,m,d]=P.contagem.data.split("-").map(Number);const a=new Date(y,m-1,d);const dd=Math.round((a-t)/864e5);if(dd<0)return"";return dd===0?`<div class="cd" ${i()}>${esc(P.contagem.hoje)}</div>`:`<div class="cd" ${i()}><span>Faltam</span><strong>${dd}</strong><span>${dd===1?"dia":"dias"} para ${esc(P.contagem.nome)}</span></div>`};
+const cdHTML=()=>{if(!P.contagem)return"";const t=new Date();t.setHours(0,0,0,0);const [y,m,d]=P.contagem.data.split("-").map(Number);const a=new Date(y,m-1,d);const dd=Math.round((a-t)/864e5);if(dd<0)return"";return dd===0?`<div class="cd" ${i()}>${esc(P.contagem.hoje)}</div>`:`<div class="cd" ${i()}>Faltam<strong>${dd}</strong>${dd===1?"dia":"dias"} para ${esc(P.contagem.nome)}</div>`};
 let n=0;const i=()=>`class="in" style="--i:${n++}"`;
 const card=document.getElementById("card");
 card.innerHTML=`<div class="shine" aria-hidden="true"></div>
