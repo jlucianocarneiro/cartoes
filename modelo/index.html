@@ -124,6 +124,8 @@ h1{font:700 clamp(30px,8vw,38px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02
 </main>
 <script>
 {
+/* ?anim=1 no link força as animações mesmo com "reduzir movimento" ligado */
+if(/[?&]anim=1/.test(location.search))for(const sh of document.styleSheets){try{const r=sh.cssRules;for(let k=r.length-1;k>=0;k--)if(r[k].media&&/reduced-motion/.test(r[k].media.mediaText))sh.deleteRule(k)}catch(e){}}
 /* ======== DADOS DO AMIGO: só esta parte muda de um cartão para outro ======== */
 const P=/*DADOS*/{
   nome:"Marina Alves",
