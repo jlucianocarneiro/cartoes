@@ -5,3 +5,5 @@ Cada amigo tem uma pasta com o próprio `index.html`, publicada pelo GitHub Page
 
 - `modelo/` — modelo com dados de exemplo; só o objeto entre `/*DADOS*/` e `/*FIM*/` muda por pessoa.
 - `luana/` — Luana Correia.
+- `jaque/` — Jaqueline Iannaccone (cartão pessoal).
+- `dra-jaque/` — Dra. Jaqueline Iannaccone (cartão profissional: Instagram, agendamento e Nascer Brasília).
